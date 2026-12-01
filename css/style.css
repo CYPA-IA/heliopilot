@@ -449,7 +449,8 @@ input[type="range"] { accent-color: var(--accent); width: 100%; }
 .ps-foot { margin-top: 8px; font-size: 8.5pt; color: var(--ink-3); word-break: break-all; }
 
 /* Ordinateur (souris, pas d'écran tactile principal) : pas de GPS, la
-   géolocalisation Wi-Fi/IP est trop imprécise → bouton masqué. */
+   géolocalisation Wi-Fi/IP est trop imprécise et il n'y a pas de capteur
+   d'orientation → boutons Géolocalisation et Boussole masqués. */
 @media (hover: hover) and (pointer: fine) {
-  #btn-locate { display: none; }
+  #btn-locate, #btn-compass { display: none; }
 }
