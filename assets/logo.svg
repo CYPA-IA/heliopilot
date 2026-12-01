@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="HélioPilot">
+  <!-- Logo original HélioPilot : soleil levant sur l'horizon + aiguille de cap -->
+  <rect width="64" height="64" rx="16" fill="#ED1651"/>
+  <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+    <path d="M32 19V13M46.8 24.4L50.6 19.8M17.2 24.4L13.4 19.8M53.3 36.3L58.1 35M10.7 36.3L5.9 35"/>
+  </g>
+  <path d="M14 43a18 18 0 0 1 36 0z" fill="#FFFFFF"/>
+  <path d="M32 26.5L35.6 41.5L32 39.2L28.4 41.5Z" fill="#ED1651"/>
+  <rect x="9" y="46" width="46" height="4" rx="2" fill="#F3CA1E"/>
+</svg>

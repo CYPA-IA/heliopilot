@@ -1,0 +1,8 @@
+# Fichiers locaux
+.claude/
+.vercel/
+Thumbs.db
+.DS_Store
+
+# Captures d'écran de référence (non publiées)
+Screenshot_*
