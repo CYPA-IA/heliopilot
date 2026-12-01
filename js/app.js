@@ -496,8 +496,16 @@
     $('btn-export').addEventListener('click', () => {
       const btn = $('btn-export');
       btn.disabled = true;
-      toast('Préparation de la fiche…');
-      HP.exporter.print(buildReport()).finally(() => { btn.disabled = false; });
+      toast('Génération du PDF…');
+      HP.pdf.exportPDF(buildReport())
+        .then(() => toast('PDF téléchargé'))
+        .catch((err) => {
+          // Repli : fiche imprimable (« Enregistrer au format PDF » dans la boîte d'impression)
+          console.warn('Export PDF direct impossible :', err);
+          toast('PDF direct indisponible : ouverture de l\'impression…', true);
+          return HP.exporter.print(buildReport());
+        })
+        .finally(() => { btn.disabled = false; });
     });
 
     // Boussole

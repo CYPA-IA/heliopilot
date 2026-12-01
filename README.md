@@ -18,7 +18,8 @@ comparaison été / hiver, boussole terrain et fiche client imprimable. Aucun ba
     ├── search.js       API Adresse (autocomplétion, géocodage inverse)
     ├── state.js        URL partageable, favoris, préférences
     ├── compass.js      boussole (DeviceOrientationEvent)
-    ├── export.js       fiche imprimable / PDF
+    ├── export.js       fiche imprimable (repli)
+    ├── pdf.js          export PDF direct (jsPDF + carte recomposée)
     └── app.js          orchestration
 ```
 
@@ -54,8 +55,9 @@ python -m http.server 8080
 - Heures affichées dans le fuseau horaire de l'appareil (France : heure légale).
 - Recherche : `api-adresse.data.gouv.fr`, avec bascule automatique vers
   `data.geopf.fr/geocodage` (nouvelle adresse officielle de l'API BAN) si l'ancienne ne répond plus.
-- Fiche : la carte (satellite ou cadastre) est rechargée dans la fiche, puis la boîte d'impression s'ouvre
-  (« Enregistrer au format PDF » pour un PDF).
+- Export : « Exporter en PDF » télécharge directement un fichier PDF (carte + trajectoires été / hiver + tableau).
+  jsPDF est chargé à la demande. En cas d’échec, repli automatique sur la fiche imprimable
+  (« Enregistrer au format PDF »).
 - Police : pile système (`Inter` si installée). Pour imposer Inter, auto-hébergez les fichiers
   `.woff2` dans `assets/fonts/` avec un `@font-face` (évite d'appeler Google Fonts, préférable pour le RGPD).
 - Simulation astronomique théorique hors relief, végétation et masques bâtis.

@@ -74,7 +74,7 @@
         s += '<circle cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="4.5" fill="' + st.color + '" stroke="' + st.halo + '" stroke-opacity=".8" stroke-width="1.5"/>';
       });
       d.path.forEach((seg) => {
-        s += line(seg.map((p) => ground(p.azimuth, p.elevation)), st.color, 2.2, st.halo, ' stroke-opacity=".9"');
+        s += line(seg.map((p) => ground(p.azimuth, p.elevation)), st.color, 2.2, st.halo);
       });
     });
 

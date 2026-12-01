@@ -15,19 +15,25 @@
       '&FORMAT=' + format + '&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
   }
 
+  /** Couches de chaque fond : modèle d'URL de tuile + attribution (dans l'ordre d'affichage) */
+  const SOURCES = {
+    satellite: [
+      { url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        attribution: 'Imagerie © Esri, Maxar, Earthstar Geographics', text: 'Imagerie © Esri, Maxar, Earthstar Geographics' }
+    ],
+    cadastre: [
+      { url: ignWMTS('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'normal', 'image/png'),
+        attribution: '© <a href="https://www.ign.fr" target="_blank" rel="noopener">IGN</a> – Géoplateforme', text: '© IGN – Géoplateforme' },
+      { url: ignWMTS('CADASTRALPARCELS.PARCELLAIRE_EXPRESS', 'PCI vecteur', 'image/png'),
+        attribution: 'Parcellaire Express (PCI) © IGN / DGFiP', text: 'Parcellaire Express © IGN / DGFiP' }
+    ]
+  };
+  const sourcesOf = (name) => SOURCES[name === 'cadastre' ? 'cadastre' : 'satellite'];
+
   /** Crée les couches d'un fond (une instance par carte) */
   function makeBase(name) {
-    const opt = { maxNativeZoom: 19, maxZoom: 21 };
-    if (name === 'cadastre') {
-      return [
-        L.tileLayer(ignWMTS('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'normal', 'image/png'),
-          Object.assign({ attribution: '© <a href="https://www.ign.fr" target="_blank" rel="noopener">IGN</a> – Géoplateforme' }, opt)),
-        L.tileLayer(ignWMTS('CADASTRALPARCELS.PARCELLAIRE_EXPRESS', 'PCI vecteur', 'image/png'),
-          Object.assign({ attribution: 'Parcellaire Express (PCI) © IGN / DGFiP' }, opt))
-      ];
-    }
-    return [L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-      Object.assign({ attribution: 'Imagerie © Esri, Maxar, Earthstar Geographics' }, opt))];
+    return sourcesOf(name).map((s) =>
+      L.tileLayer(s.url, { maxNativeZoom: 19, maxZoom: 21, attribution: s.attribution }));
   }
 
   /**
@@ -143,5 +149,5 @@
     };
   }
 
-  HP.map = { init, setBase, moveTo, createStatic, showAccuracy, clearAccuracy };
+  HP.map = { init, setBase, moveTo, createStatic, showAccuracy, clearAccuracy, sourcesOf };
 })(window.HP = window.HP || {});
