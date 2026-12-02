@@ -18,13 +18,13 @@
   }, HP.state.readURL());
 
   const ui = {
-    label: state.fromURL ? 'Point sélectionné' : 'Castres (Tarn)',
+    label: state.label || (state.fromURL ? 'Point sélectionné' : 'Castres (Tarn)'),
     heading: null,                                     // cap boussole corrigé
     compassOffset: HP.state.prefs.get('compassOffset', 0),
     compassOpen: false,
     playTimer: null
   };
-  delete state.fromURL;
+  delete state.fromURL; delete state.label;
 
   /* ----------------------------------------------------------- Caches */
   let dayCache = { key: null }, solCache = { key: null };
@@ -93,7 +93,7 @@
     HP.map.diagram.setContent([state.lat, state.lng], d.svg, d.half);
     updatePanel();
     updateTimeTrack(getDay());
-    HP.state.writeURL(state);
+    HP.state.writeURL(state, ui.label);
   }
 
   /* ---------------------------------------------------------- Panneau */
@@ -396,7 +396,7 @@
         R: R,
         series: [{ key: 'summer', data: sol.summer }, { key: 'winter', data: sol.winter }]
       }),
-      url: HP.state.shareURL(state)
+      url: HP.state.shareURL(state, ui.label)
     };
   }
 
@@ -408,7 +408,7 @@
       if (!b) return;
       state.base = HP.map.setBase(b.dataset.base);
       syncBase();
-      HP.state.writeURL(state);
+      HP.state.writeURL(state, ui.label);
     });
 
     // Légende = filtres
@@ -485,7 +485,7 @@
 
     // Copier le lien
     $('btn-copy-link').addEventListener('click', () => {
-      const url = HP.state.shareURL(state);
+      const url = HP.state.shareURL(state, ui.label);
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(url).then(() => toast('Lien copié dans le presse-papiers'),
           () => window.prompt('Copiez ce lien :', url));
@@ -547,7 +547,7 @@
         if (phase === 'end') { ui.label = 'Recherche de l\'adresse…'; reverseLabel(); }
         requestRender();
       },
-      onZoom: (z) => { state.zoom = z; HP.state.writeURL(state); }
+      onZoom: (z) => { state.zoom = z; HP.state.writeURL(state, ui.label); }
     });
 
     HP.search.init({

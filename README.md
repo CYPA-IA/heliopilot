@@ -42,6 +42,12 @@ python -m http.server 8080
 
 `?lat=43.6047&lng=2.2447&date=2025-06-21&time=14:30` — plus, en option :
 `z` (zoom), `fond` (`satellite` | `cadastre`), `vue` (trajectoires affichées : `e` été, `h` hiver, `j` jour choisi, `p` soleil à présent, ex. `vue=ehjp`).
+`adr` (adresse affichée, réutilisée telle quelle à l'ouverture du lien).
+
+Les liens partagés (PDF, « Copier le lien ») pointent vers l'adresse publique
+`PUBLIC_URL` définie dans `js/state.js` lorsque l'appli est ouverte en local
+(`file://`, `localhost`). **Après la mise en ligne sur o2switch, remplacez-la par
+la nouvelle adresse** (ex. `https://soleil.ton-agence.fr/`).
 
 ## Lecture de la carte
 

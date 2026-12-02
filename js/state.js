@@ -28,6 +28,8 @@
     const z = num('z');
     if (isFinite(z) && z >= 3 && z <= 21) out.zoom = Math.round(z);
     if (p.get('fond') === 'cadastre') out.base = 'cadastre';
+    const adr = (p.get('adr') || '').trim();
+    if (adr) out.label = adr.slice(0, 200);
     if (p.has('vue')) {
       const v = p.get('vue');
       out.show = {};
@@ -48,14 +50,35 @@
     return p;
   }
 
-  const qs = (st) => toParams(st).toString().replace(/%3A/g, ':');
+  /** Libellés provisoires qui ne doivent pas être enregistrés dans le lien */
+  const TRANSIENT = /^(Point sélectionné|Recherche de l'adresse…|Castres \(Tarn\))$/;
 
-  /** Lien complet partageable */
-  function shareURL(st) { return location.origin + location.pathname + '?' + qs(st); }
+  const qs = (st, label) => {
+    const p = toParams(st);
+    if (label && !TRANSIENT.test(label)) p.set('adr', label.slice(0, 200));
+    return p.toString().replace(/%3A/g, ':');
+  };
+
+  /**
+   * Adresse publique de l'appli : utilisée pour les liens partagés (PDF,
+   * « Copier le lien ») quand la page est ouverte en local (file://,
+   * localhost), sinon le lien pointerait vers le disque de l'utilisateur.
+   * À modifier après la mise en ligne sur o2switch.
+   */
+  const PUBLIC_URL = 'https://heliopilot.vercel.app/';
+
+  function baseURL() {
+    const local = !/^https?:$/.test(location.protocol) ||
+      /^(localhost|127\.|\[::1\]|.*\.localhost$|.*\.test$)/.test(location.hostname);
+    return local ? PUBLIC_URL : location.origin + location.pathname;
+  }
+
+  /** Lien complet partageable (avec l'adresse affichée) */
+  function shareURL(st, label) { return baseURL() + '?' + qs(st, label); }
 
   /** Mise à jour discrète de l'URL (sans recharger, sans polluer l'historique) */
-  const writeURL = U.debounce(function (st) {
-    try { history.replaceState(null, '', '?' + qs(st)); } catch (e) { /* file:// : ignoré */ }
+  const writeURL = U.debounce(function (st, label) {
+    try { history.replaceState(null, '', '?' + qs(st, label)); } catch (e) { /* file:// : ignoré */ }
   }, 300);
 
   /* ---------- localStorage sécurisé ---------- */
